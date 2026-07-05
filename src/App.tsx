@@ -24,6 +24,9 @@ const images = {
   reveal2: '/assets/images/documentary/IMG_2648_2026_07_02_12_52_51.png',
   reveal3: '/assets/images/documentary/IMG_2649_2026_07_02_12_52_51.png',
   reveal4: '/assets/images/documentary/IMG_2650_2026_07_02_12_52_51.png',
+  hero1: '/assets/images/documentary/hero-1.png',
+  hero2: '/assets/images/documentary/hero-2.png',
+  hero3: '/assets/images/documentary/hero-3.jpeg',
 };
 
 // Sticky Navigation
@@ -265,20 +268,7 @@ const ParallaxSection = ({
   bgColor?: string;
 }) => {
   const [isVisible, setIsVisible] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
-        const scrollProgress = Math.max(0, Math.min(1, -rect.top / window.innerHeight + 0.5));
-        setScrollY(scrollProgress * 50);
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -300,33 +290,42 @@ const ParallaxSection = ({
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
         <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-8 md:gap-16`}>
-          {/* Image with parallax */}
+          {/* Image card - premium framed presentation (no aggressive crop) */}
           <div
             className={`w-full md:w-1/2 aspect-[4/3] rounded-2xl overflow-hidden relative transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-x-0' : reverse ? 'opacity-0 translate-x-20' : 'opacity-0 -translate-x-20'
             }`}
           >
-            <div
-              className="absolute inset-0 scale-110"
-              style={{ transform: `translateY(${scrollY}px) scale(1.1)` }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10" />
-              <img
-                src={image}
-                alt={imageAlt}
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div className="absolute bottom-4 left-4 z-20 glass px-4 py-2 rounded-lg">
-              <span className="font-inter text-xs tracking-wider text-gold uppercase">{imageAlt}</span>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="relative w-full h-full flex items-center justify-center">
+                <div className="rounded-2xl overflow-hidden relative group shadow-2xl border border-gold/20">
+                  <img
+                    src={image}
+                    alt={imageAlt}
+                    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
+                    style={{ objectPosition: 'center center' }}
+                    loading="lazy"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10" />
+                  <div className="absolute inset-0 pointer-events-none film-grain opacity-5" />
+
+                  <div className="absolute top-4 left-4 z-20 glass px-3 py-1 rounded-md">
+                    <span className="font-inter text-[10px] tracking-wider text-gold uppercase">{imageAlt}</span>
+                  </div>
+
+                  <div className="absolute top-4 right-4 z-20 px-3 py-1 rounded-md bg-black/50 border border-gold/10 text-xs text-gold">
+                    <span>Year · Place</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Content */}
           <div
             className={`w-full md:w-1/2 transition-all duration-1000 delay-200 ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
             }`}
           >
             {children}
@@ -339,13 +338,9 @@ const ParallaxSection = ({
 
 // Hero slideshow — best available portrait & memory photographs
 const heroSlides = [
-  images.hero,
-  images.current,
-  images.love,
-  images.loveStory,
-  images.reveal1,
-  images.reveal2,
-  images.reveal3,
+  images.hero2,
+  images.hero3,
+  images.hero1,
 ];
 
 // Hero Section
@@ -490,6 +485,14 @@ const HeroSection = ({ onStart }: { onStart: () => void }) => {
           <Play className="w-5 h-5 relative z-10 group-hover:scale-110 transition-transform" fill="currentColor" />
           <span className="relative z-10 font-inter font-semibold tracking-wider">Begin the Journey</span>
         </button>
+        
+        {/* Premiere line: elegant, centered, fades with hero */}
+        <div className={`mt-6 mb-14 transition-all duration-1000 delay-700 ${animate ? 'opacity-90 translate-y-0' : 'opacity-0 translate-y-2'}`}>
+          <div className="flex items-center justify-center gap-3">
+            <span className="text-gold text-[14px]" style={{ opacity: 0.85, letterSpacing: '0.25em' }} aria-hidden="true">🎂</span>
+            <span className="text-gold text-[14px] font-inter uppercase" style={{ opacity: 0.85, letterSpacing: '0.25em' }}>Premiering • 19.07.2026</span>
+          </div>
+        </div>
       </div>
 
       {/* Scroll Indicator */}
@@ -515,52 +518,122 @@ const TimelineSection = () => {
     <section id="timeline" className="relative">
       {/* Childhood */}
       <ParallaxSection id="childhood" image={images.childhood} imageAlt="The Beginning">
-        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter One</p>
-        <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">The Beginning</h2>
-        <p className="font-cormorant text-xl md:text-2xl text-gray-300 leading-relaxed mb-6">
-          A legend was born. The world had no idea what was coming.
-        </p>
-        <p className="font-inter text-gray-500 text-sm tracking-wider uppercase">Where it all started</p>
+        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">CHAPTER ONE</p>
+        <h2 className="font-playfair text-5xl md:text-6xl font-bold text-white mb-6">The Beginning</h2>
+        <blockquote className="font-cormorant text-xl md:text-2xl text-gray-300 italic mb-6">
+          "Every remarkable story starts somewhere. This one began long before anyone realised who he would become."
+        </blockquote>
+
+        <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-gray-400">
+          <div>
+            <div className="text-xs uppercase text-gray-500">CASE FILE</div>
+            <div className="text-white">Early Years</div>
+          </div>
+          <div>
+            <div className="text-xs uppercase text-gray-500">LOCATION</div>
+            <div className="text-white">Punjab</div>
+          </div>
+          <div className="col-span-2">
+            <div className="text-xs uppercase text-gray-500">TIMELINE</div>
+            <div className="text-white">Chapter One</div>
+          </div>
+        </div>
       </ParallaxSection>
 
       {/* Australia */}
       <ParallaxSection id="australia" image={images.australia} imageAlt="The Journey" reverse bgColor="bg-black-light">
-        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Two</p>
-        <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">The Journey</h2>
-        <p className="font-cormorant text-xl md:text-2xl text-gray-300 leading-relaxed mb-6">
-          Across oceans and continents, seeking new adventures and stories.
-        </p>
-        <p className="font-inter text-gray-500 text-sm tracking-wider uppercase">Australia called</p>
+        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">CHAPTER TWO</p>
+        <h2 className="font-playfair text-5xl md:text-6xl font-bold text-white mb-6">The Journey</h2>
+        <blockquote className="font-cormorant text-xl md:text-2xl text-gray-300 italic mb-6">
+          "He left familiar streets and crossed oceans — not for escape, but for a new language of possibility."
+        </blockquote>
+
+        <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-gray-400">
+          <div>
+            <div className="text-xs uppercase text-gray-500">CASE FILE</div>
+            <div className="text-white">Migration</div>
+          </div>
+          <div>
+            <div className="text-xs uppercase text-gray-500">LOCATION</div>
+            <div className="text-white">Australia</div>
+          </div>
+          <div className="col-span-2">
+            <div className="text-xs uppercase text-gray-500">TIMELINE</div>
+            <div className="text-white">Chapter Two</div>
+          </div>
+        </div>
       </ParallaxSection>
 
       {/* Career */}
       <ParallaxSection id="career" image={images.career} imageAlt="The Rise">
-        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Three</p>
-        <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">The Rise</h2>
-        <p className="font-cormorant text-xl md:text-2xl text-gray-300 leading-relaxed mb-6">
-          Building empires, one keystroke at a time. The tech world met its match.
-        </p>
-        <p className="font-inter text-gray-500 text-sm tracking-wider uppercase">Career excellence</p>
+        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">CHAPTER THREE</p>
+        <h2 className="font-playfair text-5xl md:text-6xl font-bold text-white mb-6">The Rise</h2>
+        <blockquote className="font-cormorant text-xl md:text-2xl text-gray-300 italic mb-6">
+          "Small experiments turned into steady pursuits — a meticulous climb that reshaped his days and the people around him."
+        </blockquote>
+
+        <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-gray-400">
+          <div>
+            <div className="text-xs uppercase text-gray-500">CASE FILE</div>
+            <div className="text-white">Professional Growth</div>
+          </div>
+          <div>
+            <div className="text-xs uppercase text-gray-500">LOCATION</div>
+            <div className="text-white">Global · Remote</div>
+          </div>
+          <div className="col-span-2">
+            <div className="text-xs uppercase text-gray-500">TIMELINE</div>
+            <div className="text-white">Chapter Three</div>
+          </div>
+        </div>
       </ParallaxSection>
 
       {/* Current Life */}
       <ParallaxSection id="current" image={images.current} imageAlt="The Present" reverse bgColor="bg-black-light">
-        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Four</p>
-        <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">The Present</h2>
-        <p className="font-cormorant text-xl md:text-2xl text-gray-300 leading-relaxed mb-6">
-          Master of games, keeper of stories, legendary friend.
-        </p>
-        <p className="font-inter text-gray-500 text-sm tracking-wider uppercase">Current chapter</p>
+        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">CHAPTER FOUR</p>
+        <h2 className="font-playfair text-5xl md:text-6xl font-bold text-white mb-6">The Present</h2>
+        <blockquote className="font-cormorant text-xl md:text-2xl text-gray-300 italic mb-6">
+          "Here, in the quiet between wins and stories, the life he’s built becomes plain to see — generous, unrushed, complete in its imperfections."
+        </blockquote>
+
+        <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-gray-400">
+          <div>
+            <div className="text-xs uppercase text-gray-500">CASE FILE</div>
+            <div className="text-white">Current Life</div>
+          </div>
+          <div>
+            <div className="text-xs uppercase text-gray-500">LOCATION</div>
+            <div className="text-white">Present Day</div>
+          </div>
+          <div className="col-span-2">
+            <div className="text-xs uppercase text-gray-500">TIMELINE</div>
+            <div className="text-white">Chapter Four</div>
+          </div>
+        </div>
       </ParallaxSection>
 
       {/* Love */}
       <ParallaxSection id="love-timeline" image={images.love} imageAlt="The Heart">
-        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Five</p>
-        <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">The Heart</h2>
-        <p className="font-cormorant text-xl md:text-2xl text-gray-300 leading-relaxed mb-6">
-          Found someone who matches his soul. A love story for the ages.
-        </p>
-        <p className="font-inter text-gray-500 text-sm tracking-wider uppercase">The love story</p>
+        <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">CHAPTER FIVE</p>
+        <h2 className="font-playfair text-5xl md:text-6xl font-bold text-white mb-6">The Heart</h2>
+        <blockquote className="font-cormorant text-xl md:text-2xl text-gray-300 italic mb-6">
+          "Some connections arrive quietly and, over time, become the frame through which everything else is seen."
+        </blockquote>
+
+        <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-gray-400">
+          <div>
+            <div className="text-xs uppercase text-gray-500">CASE FILE</div>
+            <div className="text-white">Relationship</div>
+          </div>
+          <div>
+            <div className="text-xs uppercase text-gray-500">LOCATION</div>
+            <div className="text-white">Private · Intimate</div>
+          </div>
+          <div className="col-span-2">
+            <div className="text-xs uppercase text-gray-500">TIMELINE</div>
+            <div className="text-white">Chapter Five</div>
+          </div>
+        </div>
       </ParallaxSection>
     </section>
   );
