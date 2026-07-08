@@ -4,29 +4,31 @@ import { Play, Heart, Music, Trophy, Beer, Sparkles, Star, Crown, Gift, Cake, X,
 // Documentary images mapping
 const images = {
   hero: '/assets/images/documentary/IMG_2630_2026_07_02_12_52_51.PNG',
-  childhood: '/assets/images/documentary/IMG_2631_2026_07_02_12_52_51.PNG',
-  australia: '/assets/images/documentary/IMG_2632_2026_07_02_12_52_51.PNG',
-  career: '/assets/images/documentary/IMG_2633_2026_07_02_12_52_51.PNG',
-  current: '/assets/images/documentary/IMG_2634_2026_07_02_12_52_51.png',
-  love: '/assets/images/documentary/IMG_2635_2026_07_02_12_52_51.png',
+  childhood: '/assets/images/documentary/child.png',
+  australia: '/assets/images/documentary/chapter2.png',
+  career: '/assets/images/documentary/chapter3.jpeg',
+  current: '/assets/images/documentary/hero1.png',
+  love: '/assets/images/documentary/heart.png',
   hair: '/assets/images/documentary/IMG_2636_2026_07_02_12_52_51.png',
   beard: '/assets/images/documentary/IMG_2637_2026_07_02_12_52_51.png',
-  games1: '/assets/images/documentary/IMG_2638_2026_07_02_12_52_51.png',
-  games2: '/assets/images/documentary/IMG_2639_2026_07_02_12_52_51.png',
-  games3: '/assets/images/documentary/IMG_2640_2026_07_02_12_52_51.png',
+  games1: '/assets/images/documentary/lego.png',
+  games2: '/assets/images/documentary/download.webp',
+  games3: '/assets/images/documentary/uno-Flip.png',
   beer: '/assets/images/documentary/IMG_2641_2026_07_02_12_52_51.png',
-  playlist: '/assets/images/documentary/IMG_2642_2026_07_02_12_52_51.png',
-  loveStory: '/assets/images/documentary/IMG_2643_2026_07_02_12_52_51.png',
-  poem: '/assets/images/documentary/IMG_2644_2026_07_02_12_52_51.png',
-  awards: '/assets/images/documentary/IMG_2645_2026_07_02_12_52_51.png',
+  playlist: '/assets/images/documentary/IMG_2641_2026_07_02_12_52_51.png',
+  loveStory: '/assets/images/documentary/love-story.png',
+  poem: '/assets/images/documentary/birthday-poem.png',
+  awards: '/assets/images/documentary/fame.jpeg',
   credits: '/assets/images/documentary/IMG_2646_2026_07_02_12_52_51.png',
   reveal1: '/assets/images/documentary/IMG_2647_2026_07_02_12_52_51.png',
   reveal2: '/assets/images/documentary/IMG_2648_2026_07_02_12_52_51.png',
-  reveal3: '/assets/images/documentary/IMG_2649_2026_07_02_12_52_51.png',
-  reveal4: '/assets/images/documentary/IMG_2650_2026_07_02_12_52_51.png',
-  hero1: '/assets/images/documentary/hero-1.png',
-  hero2: '/assets/images/documentary/hero-2.png',
-  hero3: '/assets/images/documentary/hero-3.jpeg',
+  reveal3: '/assets/images/documentary/adventure1.jpeg',
+  reveal4: '/assets/images/documentary/adventure2.jpeg',
+  hero1: '/assets/images/documentary/hero1.png',
+  hero2: '/assets/images/documentary/hero2.png',
+  hero3: '/assets/images/documentary/hero3.jpeg',
+  animalLover: '/assets/images/documentary/animal-lover.png',
+  adsd: '/assets/images/documentary/AdSD.webp',
 };
 
 // Sticky Navigation
@@ -44,10 +46,8 @@ const Navigation = ({ activeSection, started }: { activeSection: string; started
 
   const sections = [
     { id: 'timeline', label: 'Story' },
-    { id: 'hair', label: 'Hair' },
     { id: 'beard', label: 'Beard' },
     { id: 'games', label: 'Games' },
-    { id: 'beer', label: 'Beer' },
     { id: 'playlist', label: 'Playlist' },
     { id: 'love', label: 'Love' },
     { id: 'animals', label: 'Animals' },
@@ -56,18 +56,16 @@ const Navigation = ({ activeSection, started }: { activeSection: string; started
     { id: 'credits', label: 'Credits' },
   ];
 
-  if (!started) return null;
-
   return (
     <nav
-      className={`fixed top-[34px] left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-[34px] left-0 right-0 z-50 h-16 md:h-20 transition-all duration-500 ${
         scrolled ? 'bg-black/80 backdrop-blur-xl border-b border-gold/20' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-between h-16 md:h-20">
+      <div className="max-w-7xl mx-auto px-6 h-full">
+        <div className="flex items-center justify-between h-full">
           <a href="#" className="font-playfair text-lg md:text-xl font-bold text-gold-gradient">
-            WHO IS JIJEJU?
+            <span className={started ? 'hidden' : ''}>WHO IS JIJEJU?</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -106,11 +104,11 @@ const Navigation = ({ activeSection, started }: { activeSection: string; started
 
         {/* Mobile Menu */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ${
+          className={`md:hidden absolute inset-x-0 top-full overflow-hidden transition-all duration-300 ${
             mobileMenuOpen ? 'max-h-96 pb-4' : 'max-h-0'
           }`}
         >
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2 bg-black/90 backdrop-blur-xl px-6 pb-4">
             {sections.map((section) => (
               <a
                 key={section.id}
@@ -259,6 +257,11 @@ const ParallaxSection = ({
   children,
   reverse = false,
   bgColor = 'bg-black',
+  imagePosition = 'center top',
+  imageFit = 'cover',
+  imageScale = 1,
+  overlayTopOpacity = 0.6,
+  showImageLabels = true,
 }: {
   id: string;
   image: string;
@@ -266,6 +269,11 @@ const ParallaxSection = ({
   children: React.ReactNode;
   reverse?: boolean;
   bgColor?: string;
+  imagePosition?: string;
+  imageFit?: 'cover' | 'contain';
+  imageScale?: number;
+  overlayTopOpacity?: number;
+  showImageLabels?: boolean;
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -298,25 +306,39 @@ const ParallaxSection = ({
           >
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="relative w-full h-full flex items-center justify-center">
-                <div className="rounded-2xl overflow-hidden relative group shadow-2xl border border-gold/20">
+                <div className={`rounded-2xl overflow-hidden relative group shadow-2xl border border-gold/20${imageFit === 'contain' ? ' w-full h-full' : ''}`}>
                   <img
                     src={image}
                     alt={imageAlt}
-                    className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
-                    style={{ objectPosition: 'center center' }}
+                    className="w-full h-full transition-transform duration-700 group-hover:scale-105"
+                    style={{
+                      objectFit: imageFit,
+                      objectPosition: imagePosition,
+                      transform: `scale(${imageScale})`,
+                      transformOrigin: imageFit === 'contain' ? 'center' : 'top center',
+                    }}
                     loading="lazy"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10" />
+                  <div
+                    className="absolute inset-0 z-10"
+                    style={{
+                      background: `linear-gradient(to top, rgba(0,0,0,${overlayTopOpacity}) 0%, rgba(0,0,0,0) 60%)`,
+                    }}
+                  />
                   <div className="absolute inset-0 pointer-events-none film-grain opacity-5" />
 
-                  <div className="absolute top-4 left-4 z-20 glass px-3 py-1 rounded-md">
-                    <span className="font-inter text-[10px] tracking-wider text-gold uppercase">{imageAlt}</span>
-                  </div>
+                  {showImageLabels && (
+                    <>
+                      <div className="absolute top-4 left-4 z-20 glass px-3 py-1 rounded-md">
+                        <span className="font-inter text-[10px] tracking-wider text-gold uppercase">{imageAlt}</span>
+                      </div>
 
-                  <div className="absolute top-4 right-4 z-20 px-3 py-1 rounded-md bg-black/50 border border-gold/10 text-xs text-gold">
-                    <span>Year · Place</span>
-                  </div>
+                      <div className="absolute top-4 right-4 z-20 px-3 py-1 rounded-md bg-black/50 border border-gold/10 text-xs text-gold">
+                        <span>Year · Place</span>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -394,6 +416,7 @@ const HeroSection = ({ onStart }: { onStart: () => void }) => {
               src={src}
               alt=""
               className={`w-full h-full object-cover ${index === activeSlide ? 'hero-ken-burns' : ''}`}
+              style={{ objectPosition: 'center top' }}
             />
           </div>
         ))}
@@ -431,10 +454,10 @@ const HeroSection = ({ onStart }: { onStart: () => void }) => {
       <PremiumParticles opacityScale={0.7} />
 
       {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
+      <div className="absolute inset-x-0 top-[98px] md:top-[114px] bottom-0 z-10 mx-auto flex flex-col items-center justify-center text-center px-6 max-w-4xl pb-20">
         {/* Tagline */}
         <p
-          className={`font-inter text-gold tracking-[0.4em] uppercase text-xs md:text-sm mb-12 md:mb-14 transition-all duration-1000 ${
+          className={`font-inter text-gold tracking-[0.4em] uppercase text-xs md:text-sm mb-6 md:mb-8 transition-all duration-1000 ${
             animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
@@ -442,7 +465,7 @@ const HeroSection = ({ onStart }: { onStart: () => void }) => {
         </p>
 
         {/* Main Title */}
-        <h1 className="relative mb-14 md:mb-16">
+        <h1 className="relative mb-6 md:mb-8 w-full">
           <span
             className={`block font-playfair text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-3 md:mb-4 tracking-tight transition-all duration-1000 delay-200 ${
               animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
@@ -455,20 +478,20 @@ const HeroSection = ({ onStart }: { onStart: () => void }) => {
               animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
-            <span className="text-white text-glow">AMAN</span>
+            <span className="text-white text-glow">AMANTEJ</span>
           </span>
         </h1>
 
         {/* Divider */}
         <div
-          className={`w-24 md:w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-14 md:mb-16 transition-all duration-1000 delay-600 ${
+          className={`w-24 md:w-32 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6 md:mb-8 transition-all duration-1000 delay-600 ${
             animate ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
           }`}
         />
 
         {/* Subtitle */}
         <p
-          className={`font-cormorant text-lg md:text-2xl lg:text-[1.75rem] text-gray-300 max-w-3xl mx-auto mb-16 md:mb-20 italic leading-relaxed md:leading-loose transition-all duration-1000 delay-700 ${
+          className={`font-cormorant text-lg md:text-2xl lg:text-[1.75rem] text-gray-300 max-w-3xl mx-auto mb-8 md:mb-10 italic leading-relaxed md:leading-loose transition-all duration-1000 delay-700 ${
             animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
@@ -478,19 +501,19 @@ const HeroSection = ({ onStart }: { onStart: () => void }) => {
         {/* CTA Button */}
         <button
           onClick={onStart}
-          className={`group relative inline-flex items-center gap-4 btn-gold-hero px-10 py-4 rounded-lg overflow-hidden transition-all duration-700 delay-500 ${
+          className={`group relative inline-flex items-center gap-4 btn-gold-hero px-12 py-4 rounded-full shadow-2xl overflow-hidden transition-all duration-700 delay-500 ${
             animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
           <Play className="w-5 h-5 relative z-10 group-hover:scale-110 transition-transform" fill="currentColor" />
           <span className="relative z-10 font-inter font-semibold tracking-wider">Begin the Journey</span>
         </button>
-        
+
         {/* Premiere line: elegant, centered, fades with hero */}
-        <div className={`mt-6 mb-14 transition-all duration-1000 delay-700 ${animate ? 'opacity-90 translate-y-0' : 'opacity-0 translate-y-2'}`}>
+        <div className={`mt-5 transition-all duration-1000 delay-700 relative z-50 ${animate ? 'opacity-90 translate-y-0' : 'opacity-0 translate-y-2'}`}>
           <div className="flex items-center justify-center gap-3">
             <span className="text-gold text-[14px]" style={{ opacity: 0.85, letterSpacing: '0.25em' }} aria-hidden="true">🎂</span>
-            <span className="text-gold text-[14px] font-inter uppercase" style={{ opacity: 0.85, letterSpacing: '0.25em' }}>Premiering • 19.07.2026</span>
+            <span className="text-gold text-[14px] font-inter uppercase" style={{ opacity: 0.85, letterSpacing: '0.25em' }}>PREMIERING • 19th July 2026</span>
           </div>
         </div>
       </div>
@@ -517,7 +540,7 @@ const TimelineSection = () => {
   return (
     <section id="timeline" className="relative">
       {/* Childhood */}
-      <ParallaxSection id="childhood" image={images.childhood} imageAlt="The Beginning">
+      <ParallaxSection id="childhood" image={images.childhood} imageAlt="The Beginning" imagePosition="center center" imageFit="contain" showImageLabels={false}>
         <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">CHAPTER ONE</p>
         <h2 className="font-playfair text-5xl md:text-6xl font-bold text-white mb-6">The Beginning</h2>
         <blockquote className="font-cormorant text-xl md:text-2xl text-gray-300 italic mb-6">
@@ -531,7 +554,7 @@ const TimelineSection = () => {
           </div>
           <div>
             <div className="text-xs uppercase text-gray-500">LOCATION</div>
-            <div className="text-white">Punjab</div>
+            <div className="text-white">Gurgaon</div>
           </div>
           <div className="col-span-2">
             <div className="text-xs uppercase text-gray-500">TIMELINE</div>
@@ -565,7 +588,7 @@ const TimelineSection = () => {
       </ParallaxSection>
 
       {/* Career */}
-      <ParallaxSection id="career" image={images.career} imageAlt="The Rise">
+      <ParallaxSection id="career" image={images.career} imageAlt="The Rise" imageFit="cover" imagePosition="center top" overlayTopOpacity={0.25} showImageLabels={false}>
         <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">CHAPTER THREE</p>
         <h2 className="font-playfair text-5xl md:text-6xl font-bold text-white mb-6">The Rise</h2>
         <blockquote className="font-cormorant text-xl md:text-2xl text-gray-300 italic mb-6">
@@ -627,7 +650,7 @@ const TimelineSection = () => {
           </div>
           <div>
             <div className="text-xs uppercase text-gray-500">LOCATION</div>
-            <div className="text-white">Private · Intimate</div>
+            <div className="text-white">Secret</div>
           </div>
           <div className="col-span-2">
             <div className="text-xs uppercase text-gray-500">TIMELINE</div>
@@ -639,86 +662,7 @@ const TimelineSection = () => {
   );
 };
 
-// Hair Chronicles Section
-const HairChroniclesSection = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.2 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section id="hair" ref={sectionRef} className="min-h-screen bg-black flex items-center py-24 md:py-0 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
-        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-20">
-          {/* Image */}
-          <div
-            className={`w-full md:w-1/2 transition-all duration-1000 ${
-              isVisible ? 'opacity-100 -translate-x-0' : 'opacity-0 -translate-x-20'
-            }`}
-          >
-            <div className="aspect-square rounded-2xl overflow-hidden relative glass-gold p-1">
-              <img src={images.hair} alt="Hair Chronicles" className="w-full h-full object-cover rounded-xl" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent rounded-xl" />
-            </div>
-          </div>
-
-          {/* Stats */}
-          <div
-            className={`w-full md:w-1/2 transition-all duration-1000 delay-200 ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`}
-          >
-            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Six</p>
-            <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Hair Chronicles</h2>
-            <p className="font-cormorant text-xl text-gray-400 italic mb-12">A follicle investigation</p>
-
-            <div className="space-y-8">
-              <div className="glass-gold p-6 rounded-xl">
-                <div className="flex justify-between items-end mb-3">
-                  <span className="font-inter text-sm text-gray-400 uppercase tracking-wider">Mirror Rating</span>
-                  <span className="text-4xl font-playfair font-bold text-gold-gradient">
-                    <AnimatedCounter end={10} suffix="/10" />
-                  </span>
-                </div>
-                <ProgressBar value={100} />
-              </div>
-
-              <div className="glass-gold p-6 rounded-xl">
-                <div className="flex justify-between items-end mb-3">
-                  <span className="font-inter text-sm text-gray-400 uppercase tracking-wider">Hair Checks Today</span>
-                  <span className="text-4xl font-playfair font-bold text-gold-gradient">
-                    <AnimatedCounter end={47} />
-                  </span>
-                </div>
-                <ProgressBar value={78} />
-              </div>
-
-              <div className="glass-gold p-6 rounded-xl">
-                <div className="flex justify-between items-end mb-3">
-                  <span className="font-inter text-sm text-gray-400 uppercase tracking-wider">Confidence Meter</span>
-                  <span className="text-4xl font-playfair font-bold text-gold-gradient">
-                    <AnimatedCounter end={999} suffix="%" />
-                  </span>
-                </div>
-                <ProgressBar value={100} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
 
 // Beard Files Section
 const BeardFilesSection = () => {
@@ -789,7 +733,7 @@ const BeardFilesSection = () => {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Seven</p>
+            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Six</p>
             <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">The Beard Files</h2>
             <p className="font-cormorant text-xl text-gray-400 italic mb-6">A scientific investigation</p>
             <p className="font-cormorant text-lg md:text-xl text-gray-300 leading-relaxed">
@@ -810,7 +754,7 @@ const GameNightSection = () => {
 
   const games = [
     { name: 'LEGO', image: images.games1, description: 'Master builder' },
-    { name: 'Cat Goat Cheese Pizza', image: images.games2, description: 'Reflex champion' },
+    { name: 'Taco Cat Goat Cheese Pizza', image: images.games2, description: 'Reflex champion' },
     { name: 'UNO Flip', image: images.games3, description: 'Card wizard' },
   ];
 
@@ -834,7 +778,7 @@ const GameNightSection = () => {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Eight</p>
+          <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Seven</p>
           <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Game Night</h2>
           <p className="font-cormorant text-xl text-gray-400 italic">Where legends are made</p>
         </div>
@@ -853,6 +797,7 @@ const GameNightSection = () => {
                   src={game.image}
                   alt={game.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  style={{ objectPosition: 'center top' }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -897,78 +842,7 @@ const GameNightSection = () => {
   );
 };
 
-// Beer Philosophy Section
-const BeerPhilosophySection = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.2 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section id="beer" ref={sectionRef} className="min-h-screen bg-black-light flex items-center py-24 md:py-0 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
-        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-20">
-          {/* Content */}
-          <div
-            className={`w-full md:w-1/2 transition-all duration-1000 ${
-              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`}
-          >
-            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Nine</p>
-            <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Beer Philosophy</h2>
-            <p className="font-cormorant text-xl text-gray-400 italic mb-8">Wisdom from the tap</p>
-
-            <Beer className="w-16 h-16 text-gold mb-8 animate-float" />
-
-            <blockquote className="font-cormorant text-2xl md:text-3xl text-gray-200 italic leading-relaxed mb-6">
-              "A beer without a friend is like a story without an audience. It's still good, but it's missing something essential."
-            </blockquote>
-
-            <p className="font-inter text-gold tracking-wider">— The Jijeju Philosophy</p>
-          </div>
-
-          {/* Image */}
-          <div
-            className={`w-full md:w-1/2 transition-all duration-1000 delay-200 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-20'
-            }`}
-          >
-            <div className="aspect-square rounded-2xl overflow-hidden relative">
-              <img src={images.beer} alt="Beer Philosophy" className="w-full h-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-
-              {/* Floating bubbles effect */}
-              <div className="absolute inset-0 overflow-hidden">
-                {Array.from({ length: 15 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="absolute w-4 h-4 rounded-full bg-amber-400/30 animate-bubble"
-                    style={{
-                      left: `${Math.random() * 100}%`,
-                      bottom: '-20px',
-                      animationDelay: `${Math.random() * 5}s`,
-                      animationDuration: `${3 + Math.random() * 4}s`,
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
 
 // Punjabi Playlist Section
 const PunjabiPlaylistSection = () => {
@@ -1047,12 +921,12 @@ const PunjabiPlaylistSection = () => {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Ten</p>
+            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Eight</p>
             <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Punjabi Playlist</h2>
             <p className="font-cormorant text-xl text-gray-400 italic mb-6">The soundtrack of a legend</p>
 
-            <div className="aspect-video rounded-2xl overflow-hidden relative">
-              <img src={images.playlist} alt="Playlist" className="w-full h-full object-cover" />
+            <div className="group aspect-video rounded-2xl overflow-hidden relative">
+              <img src={images.playlist} alt="Playlist" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: 'center top' }} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             </div>
           </div>
@@ -1090,7 +964,7 @@ const LoveStorySection = () => {
             }`}
           >
             <div className="aspect-square rounded-2xl overflow-hidden relative">
-              <img src={images.loveStory} alt="Love Story" className="w-full h-full object-cover" />
+              <img src={images.loveStory} alt="Love Story" className="w-full h-full object-cover" style={{ objectPosition: 'center top' }} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               <Heart className="absolute bottom-6 left-1/2 -translate-x-1/2 w-12 h-12 text-gold animate-pulse" />
             </div>
@@ -1102,7 +976,7 @@ const LoveStorySection = () => {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Eleven</p>
+            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Nine</p>
             <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Love Story</h2>
             <p className="font-cormorant text-xl text-gray-400 italic mb-8">A tale of two hearts</p>
 
@@ -1139,11 +1013,8 @@ const AnimalLoverSection = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Using existing documentary images as pet placeholders with warm treatment
   const petImages = [
-    { src: images.love, alt: 'Faithful Companion' },
-    { src: images.current, alt: 'Loyal Friend' },
-    { src: images.loveStory, alt: 'Kindred Spirit' },
+    { src: images.animalLover, alt: 'Faithful Companion' },
   ];
 
   return (
@@ -1167,6 +1038,7 @@ const AnimalLoverSection = () => {
                   src={petImages[0].src}
                   alt={petImages[0].alt}
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                  style={{ objectPosition: 'center top' }}
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-amber-950/60 via-transparent to-transparent" />
@@ -1188,6 +1060,7 @@ const AnimalLoverSection = () => {
                     src={img.src}
                     alt={img.alt}
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                    style={{ objectPosition: 'center top' }}
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-amber-950/40 to-transparent" />
@@ -1204,7 +1077,7 @@ const AnimalLoverSection = () => {
           >
             <div className="flex items-center gap-3 mb-6">
               <PawPrint className="w-6 h-6 text-amber-500" />
-              <p className="font-inter text-amber-500 text-xs tracking-[0.3em] uppercase">Chapter Twelve</p>
+              <p className="font-inter text-amber-500 text-xs tracking-[0.3em] uppercase">Chapter Ten</p>
             </div>
 
             <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
@@ -1312,12 +1185,12 @@ const BirthdayPoemSection = () => {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
             }`}
           >
-            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Twelve</p>
+            <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Eleven</p>
             <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Birthday Poem</h2>
-            <p className="font-cormorant text-xl text-gray-400 italic mb-6">Words from the heart</p>
+            <p className="font-cormorant text-xl text-gray-200 italic mb-6">Words from the heart</p>
 
             <div className="aspect-video rounded-2xl overflow-hidden relative">
-              <img src={images.poem} alt="Poem" className="w-full h-full object-cover" />
+              <img src={images.poem} alt="Poem" className="w-full h-full object-cover" style={{ objectPosition: 'center top' }} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             </div>
           </div>
@@ -1359,7 +1232,7 @@ const HallOfFameSection = () => {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Thirteen</p>
+          <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Twelve</p>
           <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Hall of Fame</h2>
           <p className="font-cormorant text-xl text-gray-400 italic">A collection of achievements</p>
         </div>
@@ -1391,7 +1264,7 @@ const HallOfFameSection = () => {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <img src={images.awards} alt="Awards" className="w-full h-full object-cover" />
+          <img src={images.awards} alt="Awards" className="w-full h-full object-cover" style={{ objectPosition: 'center top' }} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         </div>
       </div>
@@ -1435,7 +1308,7 @@ const MovieCreditsSection = () => {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Fourteen</p>
+          <p className="font-inter text-gold text-xs tracking-[0.3em] uppercase mb-4">Chapter Thirteen</p>
           <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">Credits</h2>
         </div>
 
@@ -1499,7 +1372,7 @@ const FinalRevealSection = () => {
           <h2 className="font-playfair text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8">
             Happy Birthday
             <br />
-            <span className="text-gold-gradient">Jijeju</span>
+            <span className="text-gold-gradient">Amantej</span>
           </h2>
 
           <p className="font-cormorant text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto italic leading-relaxed">
@@ -1517,7 +1390,7 @@ const FinalRevealSection = () => {
                 }`}
                 style={{ transitionDelay: `${300 + index * 100}ms` }}
               >
-                <img src={img} alt={`Memory ${index + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                <img src={img} alt={`Memory ${index + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" style={{ objectPosition: 'center top' }} />
               </div>
             ))}
           </div>
@@ -1526,7 +1399,10 @@ const FinalRevealSection = () => {
             <Gift className="w-12 h-12 text-gold mx-auto mb-6" />
             <p className="font-cormorant text-2xl text-gray-200 mb-4">This documentary</p>
             <p className="font-cormorant text-2xl text-gray-200 mb-6">was created with love by</p>
-            <p className="font-playfair text-4xl md:text-5xl font-bold text-gold-gradient">AdSD</p>
+            <div className="flex items-center justify-center gap-4">
+              <p className="font-playfair text-4xl md:text-5xl font-bold text-gold-gradient">AdSD</p>
+              <img src={images.adsd} alt="AdSD" className="w-12 h-12 object-contain rounded" style={{ objectPosition: 'center top' }} />
+            </div>
           </div>
 
           <button
@@ -1548,16 +1424,23 @@ function App() {
   const [activeSection, setActiveSection] = useState('');
   const [isMusicPlaying, setIsMusicPlaying] = useState(true);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const fadeIntervalRef = useRef<number | null>(null);
   const [audioInitialized, setAudioInitialized] = useState(false);
 
-  // Initialize audio element
-  useEffect(() => {
-    audioRef.current = new Audio('https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3');
-    audioRef.current.loop = true;
-    audioRef.current.volume = 0;
-    audioRef.current.preload = 'auto';
+  const createAudio = useCallback(() => {
+    if (!audioRef.current) {
+      audioRef.current = new Audio('https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3');
+      audioRef.current.loop = true;
+      audioRef.current.volume = 0;
+      audioRef.current.preload = 'auto';
+    }
+  }, []);
 
+  useEffect(() => {
     return () => {
+      if (fadeIntervalRef.current !== null) {
+        window.clearInterval(fadeIntervalRef.current);
+      }
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current = null;
@@ -1566,85 +1449,65 @@ function App() {
   }, []);
 
   // Fade in music
-  const fadeInMusic = useCallback(() => {
+  const fadeAudio = useCallback((targetVolume: number, duration: number, onComplete?: () => void) => {
     if (!audioRef.current) return;
-    const targetVolume = 0.2;
-    const duration = 2000;
-    const steps = 40;
-    const volumeStep = targetVolume / steps;
+    if (fadeIntervalRef.current !== null) {
+      window.clearInterval(fadeIntervalRef.current);
+    }
+
+    const startVolume = audioRef.current.volume;
+    const steps = Math.max(1, Math.round(duration / 50));
+    const volumeDelta = targetVolume - startVolume;
     const timeStep = duration / steps;
     let currentStep = 0;
+
+    fadeIntervalRef.current = window.setInterval(() => {
+      if (!audioRef.current || currentStep >= steps) {
+        if (fadeIntervalRef.current !== null) {
+          window.clearInterval(fadeIntervalRef.current);
+          fadeIntervalRef.current = null;
+        }
+        if (audioRef.current) {
+          audioRef.current.volume = targetVolume;
+          if (targetVolume === 0) {
+            audioRef.current.pause();
+          }
+        }
+        if (onComplete) onComplete();
+        return;
+      }
+
+      currentStep += 1;
+      if (audioRef.current) {
+        audioRef.current.volume = Math.min(Math.max(startVolume + (volumeDelta * currentStep) / steps, 0), 1);
+      }
+    }, timeStep);
+  }, []);
+
+  const fadeInMusic = useCallback(() => {
+    createAudio();
+    if (!audioRef.current) return;
 
     audioRef.current.play().catch(() => {
       setIsMusicPlaying(false);
     });
+    fadeAudio(0.2, 2000, () => setAudioInitialized(true));
+  }, [createAudio, fadeAudio]);
 
-    const fadeInterval = setInterval(() => {
-      if (currentStep >= steps || !audioRef.current) {
-        clearInterval(fadeInterval);
-        return;
-      }
-      currentStep++;
-      if (audioRef.current) {
-        audioRef.current.volume = Math.min(currentStep * volumeStep, targetVolume);
-      }
-    }, timeStep);
-
-    setAudioInitialized(true);
-  }, []);
-
-  // Handle music toggle
   const handleMusicToggle = useCallback(() => {
+    if (!audioRef.current) {
+      createAudio();
+    }
     if (!audioRef.current) return;
 
     if (isMusicPlaying) {
-      // Fade out
-      const currentVolume = audioRef.current.volume;
-      const duration = 500;
-      const steps = 20;
-      const volumeStep = currentVolume / steps;
-      const timeStep = duration / steps;
-      let currentStep = 0;
-
-      const fadeInterval = setInterval(() => {
-        if (currentStep >= steps || !audioRef.current) {
-          clearInterval(fadeInterval);
-          if (audioRef.current) {
-            audioRef.current.pause();
-          }
-          return;
-        }
-        currentStep++;
-        if (audioRef.current) {
-          audioRef.current.volume = Math.max(currentVolume - currentStep * volumeStep, 0);
-        }
-      }, timeStep);
-
-      setIsMusicPlaying(false);
+      fadeAudio(0, 500, () => setIsMusicPlaying(false));
     } else {
-      // Fade in
       audioRef.current.play().catch(() => {});
-      const targetVolume = 0.2;
-      const duration = 1000;
-      const steps = 20;
-      const volumeStep = targetVolume / steps;
-      const timeStep = duration / steps;
-      let currentStep = 0;
-
-      const fadeInterval = setInterval(() => {
-        if (currentStep >= steps || !audioRef.current) {
-          clearInterval(fadeInterval);
-          return;
-        }
-        currentStep++;
-        if (audioRef.current) {
-          audioRef.current.volume = Math.min(currentStep * volumeStep, targetVolume);
-        }
-      }, timeStep);
-
       setIsMusicPlaying(true);
+      fadeAudio(0.2, 1000);
     }
-  }, [isMusicPlaying]);
+  }, [createAudio, fadeAudio, isMusicPlaying]);
 
   // Start music when documentary starts
   useEffect(() => {
@@ -1694,10 +1557,8 @@ function App() {
       {started && (
         <>
           <TimelineSection />
-          <HairChroniclesSection />
           <BeardFilesSection />
           <GameNightSection />
-          <BeerPhilosophySection />
           <PunjabiPlaylistSection />
           <LoveStorySection />
           <AnimalLoverSection />
